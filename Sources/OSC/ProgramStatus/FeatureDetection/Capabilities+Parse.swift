@@ -19,21 +19,11 @@ extension Capabilities {
 extension Capabilities {
     /// The text between `OSC 7501 ;` and the first ST or BEL after it.
     static func body(of reply: String) -> Result<Substring, ProgramStatusError> {
-        afterIntroducer(reply).flatMap(beforeTerminator).map(Result.success)
-            ?? .failure(.invalidReply)
-    }
-
-    static func afterIntroducer(_ reply: String) -> Substring? {
-        reply.firstRange(of: StatusEncoder.introducer).map { reply[$0.upperBound...] }
-    }
-
-    /// ST starts with ESC, so the first ESC or BEL ends the body.
-    static func beforeTerminator(_ text: Substring) -> Substring? {
-        text.firstIndex { $0 == "\u{1B}" || $0 == "\u{07}" }.map { text[..<$0] }
+        StatusEncoder.command.body(in: reply).map(Result.success) ?? .failure(.invalidReply)
     }
 
     static func items(_ body: Substring) -> [String] {
-        body.split(separator: ":", omittingEmptySubsequences: false).map(trimmed)
+        body.split(separator: Pairs.separator, omittingEmptySubsequences: false).map(trimmed)
     }
 
     static func afterQueryMarker(_ items: [String]) -> Result<[String], ProgramStatusError> {

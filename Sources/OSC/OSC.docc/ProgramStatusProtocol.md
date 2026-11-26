@@ -1,6 +1,6 @@
-# ``ProgramStatus``
+# Program Status Protocol (OSC 7501)
 
-Tell the terminal what a program is doing with the Program Status Protocol (OSC 7501).
+Tell the terminal what a program is doing: idle, working, done, blocked on the user, or failed.
 
 ## Overview
 
@@ -10,7 +10,7 @@ program reports whether it is idle, working, done, blocked on the user, or
 failed, and why. This library encodes revision 0.4.
 
 ```swift
-import ProgramStatus
+import OSC
 
 let status = ProgramStatusReporter(app: "photos")
 
@@ -59,10 +59,6 @@ the terminal (raw mode, a timeout) is up to the caller.
 
 ## Topics
 
-### Examples
-
-- <doc:CommandLineTool>
-
 ### Reporting
 
 - ``ProgramStatusReporter``
@@ -72,11 +68,6 @@ the terminal (raw mode, a timeout) is up to the caller.
 ### Encoding
 
 - ``StatusEncoder``
-- ``Terminator``
-
-### Writing
-
-- ``Destination``
 
 ### Feature detection
 

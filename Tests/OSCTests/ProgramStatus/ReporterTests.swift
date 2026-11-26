@@ -1,7 +1,7 @@
 import Foundation
 import Testing
 
-@testable import ProgramStatus
+@testable import OSC
 
 @Suite("ProgramStatusReporter")
 struct ReporterTests {
@@ -47,7 +47,7 @@ struct ReporterTests {
     @Test("a pipe is not a terminal")
     func pipeIsNotTerminal() {
         let pipe = Pipe()
-        #expect(Destination.requireTerminal(pipe.fileHandleForWriting).isFailure)
+        #expect(!Destination.isTerminal(pipe.fileHandleForWriting))
     }
 
     static func text(of pipe: Pipe) -> String {
