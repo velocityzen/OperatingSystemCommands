@@ -91,9 +91,17 @@ program-status working "Syncing photos" --app photos
 program-status done "Photos synced" --app photos
 ```
 
+## Property tests
+
+`PropertyTests/` is a package of its own with [Hegel](https://github.com/velocityzen/hegel-swift) property tests. It is kept separate because Hegel needs macOS 26, and a test dependency in this package would raise the library's macOS 13 floor. The tests compare every encoder against a decoder and a model of the specification's rules written independently of the library. Each report's `mac` is checked with swift-crypto. CI runs them on every push, and with new inputs every night.
+
+```bash
+cd PropertyTests && swift test
+```
+
 ## Adding a protocol
 
-Each protocol lives in `Sources/OSC/<Protocol>/` with a report, encoder, reporter, and error, on the shared core in `Sources/OSC/Core/` (framing, terminators, pairs, text rules, SHA-256, output). Its article goes in `Sources/OSC/OSC.docc/` and its tests in `Tests/OSCTests/<Protocol>/`. The [Adding a Protocol](https://swiftpackageindex.com/velocityzen/OperatingSystemCommands/documentation/osc/addingaprotocol) article walks through it.
+Each protocol lives in `Sources/OSC/<Protocol>/` with a report, encoder, reporter, and error, on the shared core in `Sources/OSC/Core/` (framing, terminators, pairs, text rules, SHA-256, output). Its article goes in `Sources/OSC/OSC.docc/`, its tests in `Tests/OSCTests/<Protocol>/`, and its properties in `PropertyTests/`. The [Adding a Protocol](https://swiftpackageindex.com/velocityzen/OperatingSystemCommands/documentation/osc/addingaprotocol) article walks through it.
 
 ## License
 
