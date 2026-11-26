@@ -56,6 +56,11 @@ Tests/OSCTests/Example/
    and to the README.
 6. Test against the specification's own examples byte for byte, then the
    invalid cases its grammar and limits rule out.
+7. Add properties to `PropertyTests/`: extend its `Decoder` and `Model` from
+   the specification, without the library's code, and check that the
+   encoder accepts exactly what the model allows and that everything it
+   accepts decodes back to the report. Give each property reach claims for
+   the states it exists to test.
 
 Keep the public API of existing protocols stable: shared code moves into the
 core as internal helpers, and public types keep their names and signatures.

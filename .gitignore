@@ -9,3 +9,6 @@ DerivedData/
 .claude
 /Benchmarks/.build
 /Benchmarks/.benchmarkBaselines
+/PropertyTests/.build
+/PropertyTests/.swiftpm
+.hegel/
