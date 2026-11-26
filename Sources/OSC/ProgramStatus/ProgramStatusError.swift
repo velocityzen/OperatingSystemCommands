@@ -52,3 +52,5 @@ public enum ProgramStatusError: LocalizedError, Sendable, Equatable {
         }
     }
 }
+
+extension ProgramStatusError: WriteFailure {}

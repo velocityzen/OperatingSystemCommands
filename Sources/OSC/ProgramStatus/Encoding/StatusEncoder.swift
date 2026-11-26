@@ -1,7 +1,7 @@
 /// Renders reports and the feature detection query as OSC 7501 sequences.
 public enum StatusEncoder {
-    /// `ESC ] 7501 ;`
-    static let introducer = "\u{1B}]7501;"
+    /// OSC 7501.
+    static let command = OperatingSystemCommand(number: 7501)
 
     /// Encodes a report as one sequence, failing on the first invalid value.
     ///
@@ -11,14 +11,10 @@ public enum StatusEncoder {
         _ report: StatusReport,
         terminator: Terminator = .st
     ) -> Result<String, ProgramStatusError> {
-        var pairs: [String] = []
-        for field in Field.fields(of: report) {
-            switch field.encoded() {
-                case .success(let pair): pairs.append(pair)
-                case .failure(let error): return .failure(error)
-            }
-        }
-        return .success(frame(pairs.joined(separator: ":"), terminator: terminator))
+        Field.fields(of: report)
+            .map { $0.encoded() }
+            .collect()
+            .map { frame(Pairs.join($0), terminator: terminator) }
     }
 
     /// The feature detection query, `OSC 7501 ; ? ST`. Read the reply with
@@ -28,6 +24,6 @@ public enum StatusEncoder {
     }
 
     static func frame(_ body: String, terminator: Terminator) -> String {
-        introducer + body + terminator.sequence
+        command.frame(body, terminator: terminator)
     }
 }

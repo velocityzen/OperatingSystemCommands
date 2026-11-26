@@ -59,16 +59,11 @@ extension Validate {
         }
     }
 
-    /// U+0000–U+001F, U+007F, and U+0080–U+009F, newline and tab included.
-    static func isControl(_ scalar: Unicode.Scalar) -> Bool {
-        scalar.value < 0x20 || (0x7F...0x9F).contains(scalar.value)
-    }
-
     static func singleLine(
         _ text: String,
         _ field: ProgramStatusError.TextField
     ) -> Result<String, ProgramStatusError> {
-        text.unicodeScalars.contains(where: isControl)
+        PlainText.containsControl(text)
             ? .failure(.controlCharacter(field))
             : .success(text)
     }

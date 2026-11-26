@@ -1,5 +1,3 @@
-import Foundation
-
 /// One `key=value` pair of a report, before validation.
 enum Field {
     case state(String)
@@ -30,27 +28,19 @@ extension Field {
     func encoded() -> Result<String, ProgramStatusError> {
         switch self {
             case .state(let name):
-                .success(Self.pair("state", name))
+                .success(Pairs.pair("state", name))
             case .kind(let kind):
-                .success(Self.pair("kind", kind.rawValue))
+                .success(Pairs.pair("kind", kind.rawValue))
             case .id(let id):
-                Validate.id(id).map { Self.pair("id", $0) }
+                Validate.id(id).map { Pairs.pair("id", $0) }
             case .app(let app):
-                Validate.app(app).map { Self.pair("app", $0) }
+                Validate.app(app).map { Pairs.pair("app", $0) }
             case .title(let title):
-                Validate.text(title, .title).map(Self.base64).map { Self.pair("title", $0) }
+                Validate.text(title, .title).map(PlainText.base64).map { Pairs.pair("title", $0) }
             case .progress(let progress):
-                Validate.progress(progress).map { Self.pair("progress", String($0)) }
+                Validate.progress(progress).map { Pairs.pair("progress", String($0)) }
             case .message(let message):
-                Validate.text(message, .message).map(Self.base64).map { Self.pair("msg", $0) }
+                Validate.text(message, .message).map(PlainText.base64).map { Pairs.pair("msg", $0) }
         }
-    }
-
-    static func pair(_ key: String, _ value: String) -> String {
-        "\(key)=\(value)"
-    }
-
-    static func base64(_ text: String) -> String {
-        Data(text.utf8).base64EncodedString()
     }
 }

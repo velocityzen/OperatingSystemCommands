@@ -13,7 +13,7 @@ public enum StatusText {
     /// ```
     public static func singleLine(_ text: String) -> String {
         text.unicodeScalars
-            .split(whereSeparator: Validate.isControl)
+            .split(whereSeparator: PlainText.isControl)
             .map { Substring($0).trimmingCharacters(in: .whitespaces) }
             .filter { !$0.isEmpty }
             .joined(separator: " ")

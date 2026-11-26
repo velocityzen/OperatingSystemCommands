@@ -1,4 +1,4 @@
-# Example: A Command-Line Tool
+# Example: A Program Status Command
 
 Report status from shell scripts with a small command built on the library.
 
@@ -32,14 +32,14 @@ let package = Package(
     name: "program-status",
     platforms: [.macOS(.v13)],
     dependencies: [
-        .package(url: "https://github.com/velocityzen/ProgramStatus", from: "0.5.0"),
+        .package(url: "https://github.com/velocityzen/OperatingSystemCommands", from: "0.5.0"),
         .package(url: "https://github.com/apple/swift-argument-parser", from: "1.8.2"),
     ],
     targets: [
         .executableTarget(
             name: "program-status",
             dependencies: [
-                .product(name: "ProgramStatus", package: "ProgramStatus"),
+                .product(name: "OperatingSystemCommands", package: "OperatingSystemCommands"),
                 .product(name: "ArgumentParser", package: "swift-argument-parser"),
             ]
         )
@@ -56,7 +56,7 @@ is written.
 
 ```swift
 import ArgumentParser
-import ProgramStatus
+import OSC
 
 @main
 struct ProgramStatusCommand: ParsableCommand {

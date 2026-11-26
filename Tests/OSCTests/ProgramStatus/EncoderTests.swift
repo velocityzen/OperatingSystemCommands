@@ -1,6 +1,6 @@
 import Testing
 
-@testable import ProgramStatus
+@testable import OSC
 
 @Suite("StatusEncoder")
 struct EncoderTests {

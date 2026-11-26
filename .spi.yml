@@ -1,4 +1,4 @@
 version: 1
 builder:
   configs:
-    - documentation_targets: [ProgramStatus]
+    - documentation_targets: [OSC]
