@@ -18,10 +18,6 @@ concurrency:
   cancel-in-progress: true
 
 env:
-  # Same pinned toolchain installer as ci.yml.
-  SWIFTLY_VERSION: "1.2.0"
-  SWIFTLY_SHA256: a1b48692b00ea6902957423473c87bee7c7f3e18c015a4a09317102f6820b987
-  SWIFT_VERSION: "6.4"
   # PropertyTests/hegel.toml's nightly profile: new inputs every run.
   HEGEL_DEFAULT_PROFILE: nightly
   # Each property sets its own count, which wins over a profile's
@@ -42,15 +38,8 @@ jobs:
         with:
           persist-credentials: false
 
-      - name: Install Swift ${{ env.SWIFT_VERSION }}
-        run: |
-          curl -fsSLo "$RUNNER_TEMP/swiftly.pkg" "https://download.swift.org/swiftly/darwin/swiftly-$SWIFTLY_VERSION.pkg"
-          echo "$SWIFTLY_SHA256  $RUNNER_TEMP/swiftly.pkg" | shasum -a 256 -c -
-          installer -pkg "$RUNNER_TEMP/swiftly.pkg" -target CurrentUserHomeDirectory
-          ~/.swiftly/bin/swiftly init --assume-yes --quiet-shell-followup --skip-install
-          . "$HOME/.swiftly/env.sh"
-          swiftly install --assume-yes --use "$SWIFT_VERSION"
-          echo "$HOME/.swiftly/bin" >> "$GITHUB_PATH"
+      - name: Install Swift
+        uses: ./.github/actions/install-swift
 
       - name: Property tests (${{ env.HEGEL_DEFAULT_PROFILE }} profile)
         working-directory: PropertyTests

@@ -1,0 +1,33 @@
+name: Install Swift
+description: >-
+  Installs a Swift toolchain from swift.org with swiftly on macOS, and puts it
+  on PATH for the steps after it. The runner images' Xcode ships an older
+  Swift, so macOS jobs install the exact toolchain the Linux containers use.
+
+inputs:
+  swift-version:
+    description: The Swift toolchain to install and use.
+    # The one Swift version for every macOS job; the Linux jobs' swift:<version>
+    # container images name it too.
+    default: "6.4"
+
+runs:
+  using: composite
+  steps:
+    - name: Install Swift ${{ inputs.swift-version }}
+      shell: bash
+      env:
+        SWIFT_VERSION: ${{ inputs.swift-version }}
+        # swiftly, swift.org's toolchain installer. The versioned .pkg is
+        # pinned and checked, so a new swiftly release cannot change CI
+        # unnoticed.
+        SWIFTLY_VERSION: "1.2.0"
+        SWIFTLY_SHA256: a1b48692b00ea6902957423473c87bee7c7f3e18c015a4a09317102f6820b987
+      run: |
+        curl -fsSLo "$RUNNER_TEMP/swiftly.pkg" "https://download.swift.org/swiftly/darwin/swiftly-$SWIFTLY_VERSION.pkg"
+        echo "$SWIFTLY_SHA256  $RUNNER_TEMP/swiftly.pkg" | shasum -a 256 -c -
+        installer -pkg "$RUNNER_TEMP/swiftly.pkg" -target CurrentUserHomeDirectory
+        ~/.swiftly/bin/swiftly init --assume-yes --quiet-shell-followup --skip-install
+        . "$HOME/.swiftly/env.sh"
+        swiftly install --assume-yes --use "$SWIFT_VERSION"
+        echo "$HOME/.swiftly/bin" >> "$GITHUB_PATH"
